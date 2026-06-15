@@ -3,7 +3,7 @@
 Simple Teleprompter includes `scripts/create-dmg.sh`, which builds the Release app and packages it into `build/SimpleTeleprompter.dmg`.
 
 ```bash
-cd PromptLightStudio
+cd SimpleTeleprompter
 chmod +x scripts/build.sh scripts/create-dmg.sh
 ./scripts/create-dmg.sh
 ```

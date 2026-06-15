@@ -43,8 +43,8 @@ sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
 ## Open In Xcode
 
 ```bash
-cd PromptLightStudio
-open PromptLightStudio.xcodeproj
+cd SimpleTeleprompter
+open SimpleTeleprompter.xcodeproj
 ```
 
 ## Run Without Xcode
@@ -52,7 +52,7 @@ open PromptLightStudio.xcodeproj
 If Xcode is not working on your Mac, use the local Swift compiler path:
 
 ```bash
-cd PromptLightStudio
+cd SimpleTeleprompter
 chmod +x scripts/build-local.sh scripts/run-local.sh
 ./scripts/run-local.sh
 ```
@@ -66,14 +66,14 @@ build/Simple Teleprompter.app
 ## Build
 
 ```bash
-cd PromptLightStudio
-xcodebuild -scheme PromptLightStudio -configuration Release
+cd SimpleTeleprompter
+xcodebuild -scheme SimpleTeleprompter -configuration Release
 ```
 
 Or use the build helper, which places the app at `build/Simple Teleprompter.app`:
 
 ```bash
-cd PromptLightStudio
+cd SimpleTeleprompter
 chmod +x scripts/build.sh
 ./scripts/build.sh
 ```
@@ -81,7 +81,7 @@ chmod +x scripts/build.sh
 ## Create DMG
 
 ```bash
-cd PromptLightStudio
+cd SimpleTeleprompter
 chmod +x scripts/create-dmg.sh
 ./scripts/create-dmg.sh
 ```
@@ -99,7 +99,7 @@ This local repo is not on GitHub until you add a remote and push it. See [Docs/G
 Create an empty GitHub repository named `SimpleTeleprompter`, then run:
 
 ```bash
-cd PromptLightStudio
+cd SimpleTeleprompter
 git init
 git add .
 git commit -m "Initial commit: Simple Teleprompter macOS app"
@@ -120,9 +120,9 @@ Replace `YOUR_USERNAME` with your GitHub username or organization.
 ## Project Structure
 
 ```text
-PromptLightStudio/
-  PromptLightStudio.xcodeproj/
-  PromptLightStudio/
+SimpleTeleprompter/
+  SimpleTeleprompter.xcodeproj/
+  SimpleTeleprompter/
     Models/
     Services/
     Views/

@@ -7,14 +7,14 @@ This guide is for installing the local DMG build on your Mac.
 From Terminal:
 
 ```bash
-cd /Users/ekutettey/Downloads/whatsapp_sales_order_mvp/PromptLightStudio
+cd /Users/ekutettey/Downloads/SimpleTeleprompter
 ./scripts/create-dmg.sh
 ```
 
 The installer will be created here:
 
 ```text
-/Users/ekutettey/Downloads/whatsapp_sales_order_mvp/PromptLightStudio/build/SimpleTeleprompter.dmg
+/Users/ekutettey/Downloads/SimpleTeleprompter/build/SimpleTeleprompter.dmg
 ```
 
 ## 2. Open the DMG
@@ -62,6 +62,6 @@ The guide is only visible in the app preview. It is not burned into the saved re
 You can also run the app directly from the project:
 
 ```bash
-cd /Users/ekutettey/Downloads/whatsapp_sales_order_mvp/PromptLightStudio
+cd /Users/ekutettey/Downloads/SimpleTeleprompter
 ./scripts/run-local.sh
 ```

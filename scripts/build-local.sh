@@ -14,17 +14,17 @@ SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
 ARCH="$(uname -m)"
 
 SOURCES=(
-  "$ROOT_DIR/PromptLightStudio/Models/AppPreferences.swift"
-  "$ROOT_DIR/PromptLightStudio/Models/SampleScript.swift"
-  "$ROOT_DIR/PromptLightStudio/Models/TeleprompterController.swift"
-  "$ROOT_DIR/PromptLightStudio/Services/CameraManager.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/CameraPreviewView.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/LightPanelView.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/TeleprompterView.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/SettingsView.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/ScriptEditorView.swift"
-  "$ROOT_DIR/PromptLightStudio/Views/ContentView.swift"
-  "$ROOT_DIR/PromptLightStudio/PromptLightStudioApp.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Models/AppPreferences.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Models/SampleScript.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Models/TeleprompterController.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Services/CameraManager.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/CameraPreviewView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/LightPanelView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/TeleprompterView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/SettingsView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/ScriptEditorView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/Views/ContentView.swift"
+  "$ROOT_DIR/SimpleTeleprompter/SimpleTeleprompterApp.swift"
 )
 
 rm -rf "$APP_BUNDLE"
@@ -46,7 +46,7 @@ swiftc \
   -o "$MACOS_DIR/$EXECUTABLE_NAME"
 
 codesign --force --sign - \
-  --entitlements "$ROOT_DIR/PromptLightStudio/PromptLightStudio.entitlements" \
+  --entitlements "$ROOT_DIR/SimpleTeleprompter/SimpleTeleprompter.entitlements" \
   "$APP_BUNDLE"
 
 echo "Built $APP_BUNDLE"

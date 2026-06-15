@@ -5,7 +5,7 @@ This project is committed locally, but it is not on GitHub until you add a remot
 ## Check current remote
 
 ```bash
-cd /Users/ekutettey/Downloads/whatsapp_sales_order_mvp/PromptLightStudio
+cd /Users/ekutettey/Downloads/SimpleTeleprompter
 git remote -v
 ```
 
@@ -24,7 +24,7 @@ If nothing prints, no GitHub remote is configured yet.
 Replace `YOUR_USERNAME` with your GitHub username or organization:
 
 ```bash
-cd /Users/ekutettey/Downloads/whatsapp_sales_order_mvp/PromptLightStudio
+cd /Users/ekutettey/Downloads/SimpleTeleprompter
 git remote add origin https://github.com/YOUR_USERNAME/SimpleTeleprompter.git
 git push -u origin main
 ```

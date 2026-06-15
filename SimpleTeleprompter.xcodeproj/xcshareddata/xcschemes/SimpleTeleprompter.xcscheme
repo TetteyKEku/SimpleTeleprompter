@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A00000000000000000000002"
                BuildableName = "Simple Teleprompter.app"
-               BlueprintName = "PromptLightStudio"
-               ReferencedContainer = "container:PromptLightStudio.xcodeproj">
+               BlueprintName = "SimpleTeleprompter"
+               ReferencedContainer = "container:SimpleTeleprompter.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,8 +46,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A00000000000000000000002"
             BuildableName = "Simple Teleprompter.app"
-            BlueprintName = "PromptLightStudio"
-            ReferencedContainer = "container:PromptLightStudio.xcodeproj">
+            BlueprintName = "SimpleTeleprompter"
+            ReferencedContainer = "container:SimpleTeleprompter.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -63,8 +63,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A00000000000000000000002"
             BuildableName = "Simple Teleprompter.app"
-            BlueprintName = "PromptLightStudio"
-            ReferencedContainer = "container:PromptLightStudio.xcodeproj">
+            BlueprintName = "SimpleTeleprompter"
+            ReferencedContainer = "container:SimpleTeleprompter.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

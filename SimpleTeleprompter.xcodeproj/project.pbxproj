@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A00000000000000000000021 /* PromptLightStudioApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000020 /* PromptLightStudioApp.swift */; };
+		A00000000000000000000021 /* SimpleTeleprompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000020 /* SimpleTeleprompterApp.swift */; };
 		A00000000000000000000023 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000022 /* AppPreferences.swift */; };
 		A00000000000000000000025 /* SampleScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000024 /* SampleScript.swift */; };
 		A00000000000000000000027 /* TeleprompterController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000026 /* TeleprompterController.swift */; };
@@ -23,7 +23,7 @@
 
 /* Begin PBXFileReference section */
 		A00000000000000000000013 /* Simple Teleprompter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Simple Teleprompter.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		A00000000000000000000020 /* PromptLightStudioApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptLightStudioApp.swift; sourceTree = "<group>"; };
+		A00000000000000000000020 /* SimpleTeleprompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimpleTeleprompterApp.swift; sourceTree = "<group>"; };
 		A00000000000000000000022 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
 		A00000000000000000000024 /* SampleScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleScript.swift; sourceTree = "<group>"; };
 		A00000000000000000000026 /* TeleprompterController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterController.swift; sourceTree = "<group>"; };
@@ -35,7 +35,7 @@
 		A00000000000000000000038 /* ScriptEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptEditorView.swift; sourceTree = "<group>"; };
 		A00000000000000000000040 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A00000000000000000000042 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		A00000000000000000000044 /* PromptLightStudio.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PromptLightStudio.entitlements; sourceTree = "<group>"; };
+		A00000000000000000000044 /* SimpleTeleprompter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SimpleTeleprompter.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,7 +52,7 @@
 		A00000000000000000000003 = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000005 /* PromptLightStudio */,
+				A00000000000000000000005 /* SimpleTeleprompter */,
 				A00000000000000000000004 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,17 +65,17 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		A00000000000000000000005 /* PromptLightStudio */ = {
+		A00000000000000000000005 /* SimpleTeleprompter */ = {
 			isa = PBXGroup;
 			children = (
-				A00000000000000000000020 /* PromptLightStudioApp.swift */,
+				A00000000000000000000020 /* SimpleTeleprompterApp.swift */,
 				A00000000000000000000006 /* Models */,
 				A00000000000000000000007 /* Services */,
 				A00000000000000000000008 /* Views */,
 				A00000000000000000000042 /* Assets.xcassets */,
-				A00000000000000000000044 /* PromptLightStudio.entitlements */,
+				A00000000000000000000044 /* SimpleTeleprompter.entitlements */,
 			);
-			path = PromptLightStudio;
+			path = SimpleTeleprompter;
 			sourceTree = "<group>";
 		};
 		A00000000000000000000006 /* Models */ = {
@@ -112,9 +112,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A00000000000000000000002 /* PromptLightStudio */ = {
+		A00000000000000000000002 /* SimpleTeleprompter */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A00000000000000000000015 /* Build configuration list for PBXNativeTarget "PromptLightStudio" */;
+			buildConfigurationList = A00000000000000000000015 /* Build configuration list for PBXNativeTarget "SimpleTeleprompter" */;
 			buildPhases = (
 				A00000000000000000000010 /* Sources */,
 				A00000000000000000000012 /* Frameworks */,
@@ -124,8 +124,8 @@
 			);
 			dependencies = (
 			);
-			name = PromptLightStudio;
-			productName = PromptLightStudio;
+			name = SimpleTeleprompter;
+			productName = SimpleTeleprompter;
 			productReference = A00000000000000000000013 /* Simple Teleprompter.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -144,7 +144,7 @@
 					};
 				};
 			};
-			buildConfigurationList = A00000000000000000000014 /* Build configuration list for PBXProject "PromptLightStudio" */;
+			buildConfigurationList = A00000000000000000000014 /* Build configuration list for PBXProject "SimpleTeleprompter" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -157,7 +157,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A00000000000000000000002 /* PromptLightStudio */,
+				A00000000000000000000002 /* SimpleTeleprompter */,
 			);
 		};
 /* End PBXProject section */
@@ -188,7 +188,7 @@
 				A00000000000000000000037 /* SettingsView.swift in Sources */,
 				A00000000000000000000027 /* TeleprompterController.swift in Sources */,
 				A00000000000000000000035 /* TeleprompterView.swift in Sources */,
-				A00000000000000000000021 /* PromptLightStudioApp.swift in Sources */,
+				A00000000000000000000021 /* SimpleTeleprompterApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -313,7 +313,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = PromptLightStudio/PromptLightStudio.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SimpleTeleprompter/SimpleTeleprompter.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -346,7 +346,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = PromptLightStudio/PromptLightStudio.entitlements;
+				CODE_SIGN_ENTITLEMENTS = SimpleTeleprompter/SimpleTeleprompter.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -376,7 +376,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A00000000000000000000014 /* Build configuration list for PBXProject "PromptLightStudio" */ = {
+		A00000000000000000000014 /* Build configuration list for PBXProject "SimpleTeleprompter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000016 /* Debug */,
@@ -385,7 +385,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A00000000000000000000015 /* Build configuration list for PBXNativeTarget "PromptLightStudio" */ = {
+		A00000000000000000000015 /* Build configuration list for PBXNativeTarget "SimpleTeleprompter" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A00000000000000000000018 /* Debug */,

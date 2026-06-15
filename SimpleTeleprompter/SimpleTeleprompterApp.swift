@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct PromptLightStudioApp: App {
+struct SimpleTeleprompterApp: App {
     @StateObject private var cameraManager = CameraManager()
     @StateObject private var preferences = AppPreferences()
     @StateObject private var prompter = TeleprompterController()

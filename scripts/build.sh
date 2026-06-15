@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT="$ROOT_DIR/PromptLightStudio.xcodeproj"
-SCHEME="PromptLightStudio"
+PROJECT="$ROOT_DIR/SimpleTeleprompter.xcodeproj"
+SCHEME="SimpleTeleprompter"
 APP_BUNDLE_NAME="Simple Teleprompter"
 CONFIGURATION="${CONFIGURATION:-Release}"
 DERIVED_DATA="$ROOT_DIR/build/DerivedData"
