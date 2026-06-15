@@ -1,0 +1,23 @@
+# Xcode
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+
+# macOS
+.DS_Store
+
+# Local signing and secrets
+*.mobileprovision
+*.p12
+*.cer
+*.developerprofile
+.env
