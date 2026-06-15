@@ -4,9 +4,10 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PROJECT="$ROOT_DIR/PromptLightStudio.xcodeproj"
 SCHEME="PromptLightStudio"
+APP_BUNDLE_NAME="Simple Teleprompter"
 CONFIGURATION="${CONFIGURATION:-Release}"
 DERIVED_DATA="$ROOT_DIR/build/DerivedData"
-APP_OUTPUT="$ROOT_DIR/build/$SCHEME.app"
+APP_OUTPUT="$ROOT_DIR/build/$APP_BUNDLE_NAME.app"
 
 if ! xcodebuild -version >/dev/null 2>&1; then
   echo "Full Xcode is not selected. Falling back to the local Swift compiler build."
@@ -24,6 +25,6 @@ xcodebuild \
   build
 
 rm -rf "$APP_OUTPUT"
-ditto "$DERIVED_DATA/Build/Products/$CONFIGURATION/$SCHEME.app" "$APP_OUTPUT"
+ditto "$DERIVED_DATA/Build/Products/$CONFIGURATION/$APP_BUNDLE_NAME.app" "$APP_OUTPUT"
 
 echo "Built $APP_OUTPUT"

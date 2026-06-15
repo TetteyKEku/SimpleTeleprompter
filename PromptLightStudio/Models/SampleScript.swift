@@ -1,6 +1,6 @@
 enum SampleScript {
     static let text = """
-    Welcome to PromptLight Studio.
+    Welcome to Simple Teleprompter.
 
     This is a clean, native teleprompter for recording videos on your Mac.
 

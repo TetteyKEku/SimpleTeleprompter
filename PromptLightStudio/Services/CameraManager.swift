@@ -12,7 +12,7 @@ final class CameraManager: NSObject, ObservableObject {
     @Published var statusMessage = "Checking camera permissions..."
     @Published var lastSavedURL: URL?
 
-    private let sessionQueue = DispatchQueue(label: "studio.promptlight.capture.session")
+    private let sessionQueue = DispatchQueue(label: "app.simpleteleprompter.capture.session")
     private let movieOutput = AVCaptureMovieFileOutput()
     private var durationTimer: Timer?
     private var recordingStartDate: Date?
@@ -69,7 +69,7 @@ final class CameraManager: NSObject, ObservableObject {
 
         guard !movieOutput.isRecording else { return }
 
-        let fileName = "PromptLight_Recording_\(Self.timestamp()).mov"
+        let fileName = "SimpleTeleprompter_Recording_\(Self.timestamp()).mov"
         let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
         try? FileManager.default.removeItem(at: outputURL)
 

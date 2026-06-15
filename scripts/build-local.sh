@@ -2,9 +2,10 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP_NAME="PromptLightStudio"
+APP_BUNDLE_NAME="Simple Teleprompter"
+EXECUTABLE_NAME="SimpleTeleprompter"
 BUILD_DIR="$ROOT_DIR/build"
-APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
+APP_BUNDLE="$BUILD_DIR/$APP_BUNDLE_NAME.app"
 CONTENTS_DIR="$APP_BUNDLE/Contents"
 MACOS_DIR="$CONTENTS_DIR/MacOS"
 RESOURCES_DIR="$CONTENTS_DIR/Resources"
@@ -41,7 +42,7 @@ swiftc \
   -framework SwiftUI \
   -framework UniformTypeIdentifiers \
   "${SOURCES[@]}" \
-  -o "$MACOS_DIR/$APP_NAME"
+  -o "$MACOS_DIR/$EXECUTABLE_NAME"
 
 codesign --force --sign - \
   --entitlements "$ROOT_DIR/PromptLightStudio/PromptLightStudio.entitlements" \

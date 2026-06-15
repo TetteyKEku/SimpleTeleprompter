@@ -1,6 +1,6 @@
-# PromptLight Studio
+# Simple Teleprompter
 
-PromptLight Studio is a native macOS teleprompter app for recording camera videos while reading a scrolling script. The script appears over the live preview only; the exported `.mov` contains the camera and microphone recording without burned-in teleprompter text.
+Simple Teleprompter is a native macOS teleprompter app for recording camera videos while reading a scrolling script. The script appears over the live preview only; the exported `.mov` contains the camera and microphone recording without burned-in teleprompter text.
 
 ## Features
 
@@ -10,7 +10,7 @@ PromptLight Studio is a native macOS teleprompter app for recording camera video
 - AVFoundation camera preview and `.mov` recording with microphone audio
 - 3-second countdown, recording timer, and keyboard shortcuts
 - Soft screen light panel with adjustable intensity
-- Save panel after recording with filenames like `PromptLight_Recording_YYYY-MM-DD_HH-MM.mov`
+- Save panel after recording with filenames like `SimpleTeleprompter_Recording_YYYY-MM-DD_HH-MM.mov`
 - Camera, microphone, no-device, empty-script, and save-failure handling
 - DMG build script for local distribution
 
@@ -54,7 +54,7 @@ chmod +x scripts/build-local.sh scripts/run-local.sh
 This creates and opens:
 
 ```text
-build/PromptLightStudio.app
+build/Simple Teleprompter.app
 ```
 
 ## Build
@@ -64,7 +64,7 @@ cd PromptLightStudio
 xcodebuild -scheme PromptLightStudio -configuration Release
 ```
 
-Or use the build helper, which places the app at `build/PromptLightStudio.app`:
+Or use the build helper, which places the app at `build/Simple Teleprompter.app`:
 
 ```bash
 cd PromptLightStudio
@@ -83,20 +83,20 @@ chmod +x scripts/create-dmg.sh
 The DMG will be written to:
 
 ```text
-build/PromptLightStudio.dmg
+build/SimpleTeleprompter.dmg
 ```
 
 ## GitHub Setup
 
-Create an empty GitHub repository named `PromptLightStudio`, then run:
+Create an empty GitHub repository named `SimpleTeleprompter`, then run:
 
 ```bash
 cd PromptLightStudio
 git init
 git add .
-git commit -m "Initial commit: PromptLight Studio macOS app"
+git commit -m "Initial commit: Simple Teleprompter macOS app"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/PromptLightStudio.git
+git remote add origin https://github.com/YOUR_USERNAME/SimpleTeleprompter.git
 git push -u origin main
 ```
 

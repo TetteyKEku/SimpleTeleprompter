@@ -61,7 +61,7 @@ struct ContentView: View {
     private var topBar: some View {
         HStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("PromptLight Studio")
+                Text("Simple Teleprompter")
                     .font(.title2.weight(.semibold))
                 Text(cameraManager.statusMessage)
                     .font(.callout)

@@ -84,7 +84,7 @@ struct ScriptEditorView: View {
     private func saveScript() {
         let panel = NSSavePanel()
         panel.title = "Save Script"
-        panel.nameFieldStringValue = "PromptLight_Script.txt"
+        panel.nameFieldStringValue = "SimpleTeleprompter_Script.txt"
         panel.allowedContentTypes = [.plainText]
         panel.canCreateDirectories = true
 
