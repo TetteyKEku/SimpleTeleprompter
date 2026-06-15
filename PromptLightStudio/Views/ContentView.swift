@@ -71,23 +71,37 @@ struct ContentView: View {
 
             Spacer()
 
-            Picker("Record Format", selection: $preferences.recordingFormat) {
-                ForEach(RecordingFormat.allCases) { format in
-                    Label(format.label, systemImage: format.symbolName).tag(format)
+            HStack(spacing: 8) {
+                Text("Format")
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(.secondary)
+
+                Picker("", selection: $preferences.recordingFormat) {
+                    ForEach(RecordingFormat.allCases) { format in
+                        Label(format.label, systemImage: format.symbolName).tag(format)
+                    }
                 }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(width: 230)
             }
-            .pickerStyle(.segmented)
-            .frame(width: 260)
             .disabled(cameraManager.isRecording)
             .help("Choose horizontal 16:9 or vertical 9:16 recording.")
 
-            Picker("Appearance", selection: $preferences.appearanceMode) {
-                ForEach(AppearanceMode.allCases) { mode in
-                    Text(mode.label).tag(mode)
+            HStack(spacing: 8) {
+                Text("Theme")
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(.secondary)
+
+                Picker("", selection: $preferences.appearanceMode) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        Text(mode.label).tag(mode)
+                    }
                 }
+                .labelsHidden()
+                .pickerStyle(.segmented)
+                .frame(width: 210)
             }
-            .pickerStyle(.segmented)
-            .frame(width: 220)
 
             Button("Reveal Last Video") {
                 if let url = cameraManager.lastSavedURL {

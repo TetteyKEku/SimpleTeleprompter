@@ -9,6 +9,10 @@ struct TeleprompterView: View {
 
     var body: some View {
         GeometryReader { proxy in
+            let sidePadding = max(28, min(72, proxy.size.width * 0.08))
+            let readableWidth = max(220, proxy.size.width - (sidePadding * 2))
+            let startY = max(52, proxy.size.height * 0.56)
+
             ZStack {
                 LinearGradient(
                     colors: [
@@ -20,22 +24,18 @@ struct TeleprompterView: View {
                     endPoint: .bottom
                 )
 
-                VStack(spacing: 32) {
-                    Spacer(minLength: proxy.size.height)
-
-                    Text(displayText)
-                        .font(.system(size: preferences.promptFontSize, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(preferences.alignment.textAlignment)
-                        .lineSpacing(preferences.promptFontSize * 0.22)
-                        .frame(maxWidth: .infinity, alignment: preferences.alignment.frameAlignment)
-                        .padding(.horizontal, 56)
-                        .shadow(color: .black.opacity(0.85), radius: 10, x: 0, y: 3)
-
-                    Spacer(minLength: proxy.size.height)
-                }
-                .offset(y: controller.scrollOffset)
-                .scaleEffect(x: preferences.mirrorMode ? -1 : 1, y: 1)
+                Text(displayText)
+                    .font(.system(size: preferences.promptFontSize, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(preferences.alignment.textAlignment)
+                    .lineLimit(nil)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineSpacing(preferences.promptFontSize * 0.22)
+                    .frame(width: readableWidth, alignment: preferences.alignment.frameAlignment)
+                    .shadow(color: .black.opacity(0.85), radius: 10, x: 0, y: 3)
+                    .offset(y: startY + controller.scrollOffset)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .scaleEffect(x: preferences.mirrorMode ? -1 : 1, y: 1)
             }
             .clipped()
             .onReceive(ticker) { _ in
