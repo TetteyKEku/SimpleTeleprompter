@@ -21,6 +21,14 @@ struct SettingsView: View {
                         suffix: "px/s"
                     )
 
+                    Toggle("Eye contact guide", isOn: $preferences.eyeContactGuideEnabled)
+
+                    percentageSliderRow(
+                        title: "Eye line",
+                        value: $preferences.eyeLinePosition,
+                        range: 0.18...0.62
+                    )
+
                     Picker("Alignment", selection: $preferences.alignment) {
                         ForEach(ScriptAlignment.allCases) { alignment in
                             Text(alignment.label).tag(alignment)
@@ -60,6 +68,23 @@ struct SettingsView: View {
                 Text(title)
                 Spacer()
                 Text("\(Int(value.wrappedValue))\(suffix)")
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+            }
+            Slider(value: value, in: range)
+        }
+    }
+
+    private func percentageSliderRow(
+        title: String,
+        value: Binding<Double>,
+        range: ClosedRange<Double>
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text("\(Int(value.wrappedValue * 100))%")
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }

@@ -12,7 +12,7 @@ struct TeleprompterView: View {
         GeometryReader { proxy in
             let sidePadding = max(28, min(72, proxy.size.width * 0.08))
             let readableWidth = max(220, proxy.size.width - (sidePadding * 2))
-            let startY = max(52, proxy.size.height * 0.56)
+            let startY = max(52, proxy.size.height * preferences.eyeLinePosition)
 
             ZStack {
                 LinearGradient(
@@ -37,6 +37,12 @@ struct TeleprompterView: View {
                     .offset(y: startY + controller.scrollOffset)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .scaleEffect(x: preferences.mirrorMode ? -1 : 1, y: 1)
+
+                if preferences.eyeContactGuideEnabled {
+                    EyeContactGuideView()
+                        .position(x: proxy.size.width / 2, y: startY)
+                        .allowsHitTesting(false)
+                }
             }
             .overlay {
                 ManualPrompterInputView { delta in
@@ -57,6 +63,27 @@ struct TeleprompterView: View {
     private var displayText: String {
         let trimmed = script.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Your script will appear here." : script
+    }
+}
+
+private struct EyeContactGuideView: View {
+    var body: some View {
+        HStack(spacing: 8) {
+            Rectangle()
+                .fill(Color.white.opacity(0.32))
+                .frame(width: 92, height: 1)
+
+            Image(systemName: "camera.viewfinder")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(.white.opacity(0.82))
+                .padding(8)
+                .background(.black.opacity(0.32), in: Circle())
+
+            Rectangle()
+                .fill(Color.white.opacity(0.32))
+                .frame(width: 92, height: 1)
+        }
+        .shadow(color: .black.opacity(0.65), radius: 8, x: 0, y: 2)
     }
 }
 

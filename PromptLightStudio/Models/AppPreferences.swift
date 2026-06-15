@@ -113,6 +113,8 @@ final class AppPreferences: ObservableObject {
         static let appearanceMode = "appearanceMode"
         static let alignment = "alignment"
         static let recordingFormat = "recordingFormat"
+        static let eyeContactGuideEnabled = "eyeContactGuideEnabled"
+        static let eyeLinePosition = "eyeLinePosition"
     }
 
     @Published var scriptFontSize: Double {
@@ -151,6 +153,14 @@ final class AppPreferences: ObservableObject {
         didSet { defaults.set(recordingFormat.rawValue, forKey: Keys.recordingFormat) }
     }
 
+    @Published var eyeContactGuideEnabled: Bool {
+        didSet { defaults.set(eyeContactGuideEnabled, forKey: Keys.eyeContactGuideEnabled) }
+    }
+
+    @Published var eyeLinePosition: Double {
+        didSet { defaults.set(eyeLinePosition, forKey: Keys.eyeLinePosition) }
+    }
+
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -161,6 +171,8 @@ final class AppPreferences: ObservableObject {
         mirrorMode = defaults.object(forKey: Keys.mirrorMode) as? Bool ?? false
         lightEnabled = defaults.object(forKey: Keys.lightEnabled) as? Bool ?? false
         lightIntensity = defaults.object(forKey: Keys.lightIntensity) as? Double ?? 0.45
+        eyeContactGuideEnabled = defaults.object(forKey: Keys.eyeContactGuideEnabled) as? Bool ?? true
+        eyeLinePosition = defaults.object(forKey: Keys.eyeLinePosition) as? Double ?? 0.30
 
         let appearanceValue = defaults.string(forKey: Keys.appearanceMode) ?? AppearanceMode.system.rawValue
         appearanceMode = AppearanceMode(rawValue: appearanceValue) ?? .system

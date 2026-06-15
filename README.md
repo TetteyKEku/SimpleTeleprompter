@@ -9,6 +9,7 @@ Simple Teleprompter is a native macOS teleprompter app for recording camera vide
 - Smooth preview-only teleprompter overlay with start, pause, reset, speed, font size, and mirror controls
 - AVFoundation camera preview and `.mov` recording with microphone audio
 - Horizontal 16:9 and vertical 9:16 recording modes
+- Eye-contact guide and adjustable eye line so the script can sit closer to the camera
 - 3-second countdown, recording timer, and keyboard shortcuts
 - Soft screen light panel with adjustable intensity
 - Save panel after recording with filenames like `SimpleTeleprompter_Horizontal_Recording_YYYY-MM-DD_HH-MM.mov`
@@ -28,6 +29,10 @@ Add screenshots here after your first local run:
 - macOS 13 Ventura or newer
 - Full Xcode installation, not only Command Line Tools
 - Camera and microphone access
+
+## Install
+
+See [Docs/INSTALL.md](Docs/INSTALL.md) for a step-by-step Mac install guide.
 
 If `xcodebuild` says the active developer directory is Command Line Tools, run:
 
@@ -88,6 +93,8 @@ build/SimpleTeleprompter.dmg
 ```
 
 ## GitHub Setup
+
+This local repo is not on GitHub until you add a remote and push it. See [Docs/GITHUB.md](Docs/GITHUB.md) for a step-by-step guide.
 
 Create an empty GitHub repository named `SimpleTeleprompter`, then run:
 
