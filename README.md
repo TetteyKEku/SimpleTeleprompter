@@ -41,6 +41,22 @@ cd PromptLightStudio
 open PromptLightStudio.xcodeproj
 ```
 
+## Run Without Xcode
+
+If Xcode is not working on your Mac, use the local Swift compiler path:
+
+```bash
+cd PromptLightStudio
+chmod +x scripts/build-local.sh scripts/run-local.sh
+./scripts/run-local.sh
+```
+
+This creates and opens:
+
+```text
+build/PromptLightStudio.app
+```
+
 ## Build
 
 ```bash

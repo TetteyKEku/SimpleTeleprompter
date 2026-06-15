@@ -9,9 +9,9 @@ DERIVED_DATA="$ROOT_DIR/build/DerivedData"
 APP_OUTPUT="$ROOT_DIR/build/$SCHEME.app"
 
 if ! xcodebuild -version >/dev/null 2>&1; then
-  echo "Full Xcode is required. Install Xcode from the App Store, then run:"
-  echo "  sudo xcode-select -s /Applications/Xcode.app/Contents/Developer"
-  exit 1
+  echo "Full Xcode is not selected. Falling back to the local Swift compiler build."
+  "$ROOT_DIR/scripts/build-local.sh"
+  exit 0
 fi
 
 mkdir -p "$ROOT_DIR/build"
