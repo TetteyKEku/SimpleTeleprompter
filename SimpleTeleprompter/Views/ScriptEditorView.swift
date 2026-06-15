@@ -5,6 +5,7 @@ struct ScriptEditorView: View {
     @Binding var script: String
     @ObservedObject var preferences: AppPreferences
     @State private var exportError: String?
+    @FocusState private var isEditorFocused: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -21,9 +22,11 @@ struct ScriptEditorView: View {
                 .font(.system(size: preferences.scriptFontSize, weight: .regular, design: .default))
                 .multilineTextAlignment(preferences.alignment.textAlignment)
                 .scrollContentBackground(.hidden)
+                .focused($isEditorFocused)
                 .padding(12)
                 .background(.background)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .frame(minHeight: 260, maxHeight: .infinity, alignment: .topLeading)
                 .overlay {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .stroke(Color.secondary.opacity(0.18))
@@ -36,6 +39,9 @@ struct ScriptEditorView: View {
                             .padding(.vertical, 18)
                             .allowsHitTesting(false)
                     }
+                }
+                .onTapGesture {
+                    isEditorFocused = true
                 }
 
             HStack(spacing: 8) {
@@ -61,7 +67,13 @@ struct ScriptEditorView: View {
 
             SettingsView(preferences: preferences)
         }
+        .frame(maxHeight: .infinity, alignment: .top)
         .padding(20)
+        .onAppear {
+            DispatchQueue.main.async {
+                isEditorFocused = true
+            }
+        }
         .alert(
             "Script Export Failed",
             isPresented: Binding(

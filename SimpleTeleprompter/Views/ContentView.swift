@@ -19,6 +19,7 @@ struct ContentView: View {
             HStack(spacing: 0) {
                 ScriptEditorView(script: $script, preferences: preferences)
                     .frame(width: 380)
+                    .frame(maxHeight: .infinity, alignment: .top)
 
                 Divider()
 
