@@ -124,7 +124,6 @@ struct ContentView: View {
             }
             .buttonStyle(.borderedProminent)
             .tint(cameraManager.isRecording ? .red : .accentColor)
-            .keyboardShortcut("r", modifiers: [])
 
             Button(action: { prompter.toggle() }) {
                 Label(
@@ -132,7 +131,6 @@ struct ContentView: View {
                     systemImage: prompter.isScrolling ? "pause.fill" : "play.fill"
                 )
             }
-            .keyboardShortcut(.space, modifiers: [])
 
             Button {
                 prompter.reset()
@@ -161,7 +159,6 @@ struct ContentView: View {
 
             Toggle("Light", isOn: $preferences.lightEnabled)
                 .toggleStyle(.switch)
-                .keyboardShortcut("l", modifiers: [])
 
             if preferences.lightEnabled {
                 Slider(value: $preferences.lightIntensity, in: 0.1...1.0)

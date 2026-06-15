@@ -112,10 +112,9 @@ Replace `YOUR_USERNAME` with your GitHub username or organization.
 
 ## Keyboard Shortcuts
 
-- `R`: start or stop recording
-- `Space`: start or pause scrolling
-- `L`: toggle the soft light
 - `Esc`: stop recording or scrolling
+
+Recording, scrolling, and light controls are handled with the visible buttons so typing in the script editor stays reliable.
 
 ## Project Structure
 
