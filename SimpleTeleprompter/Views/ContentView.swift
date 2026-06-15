@@ -12,28 +12,21 @@ struct ContentView: View {
     @State private var showEmptyScriptAlert = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            topBar
-            Divider()
+        GeometryReader { proxy in
+            let layout = WindowLayout(windowSize: proxy.size)
 
-            HStack(spacing: 0) {
-                ScriptEditorView(script: $script, preferences: preferences)
-                    .frame(width: 380)
-                    .frame(maxHeight: .infinity, alignment: .top)
-
+            VStack(spacing: 0) {
+                topBar(layout: layout)
                 Divider()
 
-                CameraStageView(
-                    script: script,
-                    showPromptPreview: showPromptPreview,
-                    countdown: countdown
-                )
-            }
+                mainContent(layout: layout)
 
-            Divider()
-            bottomBar
+                Divider()
+                bottomBar(layout: layout)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .frame(minWidth: 1120, minHeight: 720)
+        .frame(minWidth: 920, minHeight: 680)
         .background(Color(nsColor: .windowBackgroundColor))
         .onAppear {
             cameraManager.prepareSession()
@@ -59,63 +52,162 @@ struct ContentView: View {
         }
     }
 
-    private var topBar: some View {
-        HStack(spacing: 16) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Simple Teleprompter")
-                    .font(.title2.weight(.semibold))
-                Text(cameraManager.statusMessage)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-
-            Spacer()
-
-            HStack(spacing: 8) {
-                Text("Format")
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(.secondary)
-
-                Picker("", selection: $preferences.recordingFormat) {
-                    ForEach(RecordingFormat.allCases) { format in
-                        Label(format.label, systemImage: format.symbolName).tag(format)
-                    }
+    @ViewBuilder
+    private func topBar(layout: WindowLayout) -> some View {
+        Group {
+            if layout.isCompactTopBar {
+                VStack(alignment: .leading, spacing: 14) {
+                    topBarTitle
+                    topBarControls(layout: layout)
                 }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .frame(width: 230)
-            }
-            .disabled(cameraManager.isRecording)
-            .help("Choose horizontal 16:9 or vertical 9:16 recording.")
-
-            HStack(spacing: 8) {
-                Text("Theme")
-                    .font(.callout.weight(.semibold))
-                    .foregroundStyle(.secondary)
-
-                Picker("", selection: $preferences.appearanceMode) {
-                    ForEach(AppearanceMode.allCases) { mode in
-                        Text(mode.label).tag(mode)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .frame(width: 210)
-            }
-
-            Button("Reveal Last Video") {
-                if let url = cameraManager.lastSavedURL {
-                    NSWorkspace.shared.activateFileViewerSelecting([url])
+            } else {
+                HStack(alignment: .top, spacing: 20) {
+                    topBarTitle
+                    Spacer(minLength: 16)
+                    topBarControls(layout: layout)
                 }
             }
-            .disabled(cameraManager.lastSavedURL == nil)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 14)
     }
 
-    private var bottomBar: some View {
+    private var topBarTitle: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Simple Teleprompter")
+                .font(.title2.weight(.semibold))
+            Text(cameraManager.statusMessage)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .layoutPriority(1)
+    }
+
+    @ViewBuilder
+    private func topBarControls(layout: WindowLayout) -> some View {
+        if layout.isNarrowTopControls {
+            VStack(alignment: .leading, spacing: 12) {
+                formatPicker(width: layout.compactFormatPickerWidth)
+                themePicker(width: layout.compactThemePickerWidth)
+                revealLastVideoButton
+            }
+        } else if layout.isCompactTopBar {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .bottom, spacing: 16) {
+                    formatPicker(width: layout.formatPickerWidth)
+                    themePicker(width: layout.themePickerWidth)
+                }
+                revealLastVideoButton
+            }
+        } else {
+            HStack(alignment: .bottom, spacing: 16) {
+                formatPicker(width: layout.formatPickerWidth)
+                themePicker(width: layout.themePickerWidth)
+                revealLastVideoButton
+            }
+        }
+    }
+
+    private func formatPicker(width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Format")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+
+            Picker("", selection: $preferences.recordingFormat) {
+                ForEach(RecordingFormat.allCases) { format in
+                    Label(format.label, systemImage: format.symbolName).tag(format)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.segmented)
+            .frame(width: width)
+        }
+        .disabled(cameraManager.isRecording)
+        .help("Choose horizontal 16:9 or vertical 9:16 recording.")
+    }
+
+    private func themePicker(width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Theme")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+
+            Picker("", selection: $preferences.appearanceMode) {
+                ForEach(AppearanceMode.allCases) { mode in
+                    Text(mode.label).tag(mode)
+                }
+            }
+            .labelsHidden()
+            .pickerStyle(.segmented)
+            .frame(width: width)
+        }
+    }
+
+    private var revealLastVideoButton: some View {
+        Button("Reveal Last Video") {
+            if let url = cameraManager.lastSavedURL {
+                NSWorkspace.shared.activateFileViewerSelecting([url])
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .disabled(cameraManager.lastSavedURL == nil)
+    }
+
+    @ViewBuilder
+    private func mainContent(layout: WindowLayout) -> some View {
+        if layout.isStackedMain {
+            VStack(spacing: 0) {
+                editorPanel
+                    .frame(maxWidth: .infinity)
+                    .frame(height: layout.stackedEditorHeight, alignment: .top)
+
+                Divider()
+
+                cameraStage
+            }
+        } else {
+            HStack(spacing: 0) {
+                editorPanel
+                    .frame(width: layout.sidebarWidth)
+                    .frame(maxHeight: .infinity, alignment: .top)
+
+                Divider()
+
+                cameraStage
+            }
+        }
+    }
+
+    private var editorPanel: some View {
+        ScriptEditorView(script: $script, preferences: preferences)
+            .frame(maxHeight: .infinity, alignment: .top)
+    }
+
+    private var cameraStage: some View {
+        CameraStageView(
+            script: script,
+            showPromptPreview: showPromptPreview,
+            countdown: countdown
+        )
+    }
+
+    @ViewBuilder
+    private func bottomBar(layout: WindowLayout) -> some View {
+        if layout.isCompactBottomBar {
+            compactBottomBar(layout: layout)
+        } else {
+            regularBottomBar
+        }
+    }
+
+    private var regularBottomBar: some View {
         HStack(spacing: 18) {
             Button(action: recordButtonTapped) {
                 Label(
@@ -178,6 +270,102 @@ struct ContentView: View {
         .padding(.vertical, 14)
     }
 
+    private func compactBottomBar(layout: WindowLayout) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                compactActionButtons
+                Spacer(minLength: 16)
+                compactDurationAndStop
+            }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 18) {
+                    speedControl
+                    bottomToggles
+                    if preferences.lightEnabled {
+                        lightIntensityControl
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: 10) {
+                    speedControl
+                    bottomToggles
+                    if preferences.lightEnabled {
+                        lightIntensityControl
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 14)
+    }
+
+    private var compactActionButtons: some View {
+        HStack(spacing: 12) {
+            Button(action: recordButtonTapped) {
+                Label(
+                    cameraManager.isRecording ? "Stop Recording" : "Record",
+                    systemImage: cameraManager.isRecording ? "stop.circle.fill" : "record.circle"
+                )
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(cameraManager.isRecording ? .red : .accentColor)
+
+            Button(action: { prompter.toggle() }) {
+                Label(
+                    prompter.isScrolling ? "Pause Scroll" : "Start Scroll",
+                    systemImage: prompter.isScrolling ? "pause.fill" : "play.fill"
+                )
+            }
+
+            Button {
+                prompter.reset()
+            } label: {
+                Label("Reset", systemImage: "arrow.counterclockwise")
+            }
+        }
+    }
+
+    private var compactDurationAndStop: some View {
+        HStack(spacing: 16) {
+            Text(formatDuration(cameraManager.recordingDuration))
+                .font(.system(.title3, design: .monospaced).weight(.semibold))
+                .foregroundStyle(cameraManager.isRecording ? .red : .secondary)
+                .frame(minWidth: 84, alignment: .trailing)
+
+            Button("Stop") {
+                stopRecording()
+            }
+            .keyboardShortcut(.cancelAction)
+            .disabled(!cameraManager.isRecording && !prompter.isScrolling)
+        }
+    }
+
+    private var speedControl: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Speed \(Int(preferences.scrollSpeed))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Slider(value: $preferences.scrollSpeed, in: 12...120)
+                .frame(minWidth: 150, idealWidth: 160, maxWidth: 220)
+        }
+    }
+
+    private var bottomToggles: some View {
+        HStack(spacing: 16) {
+            Toggle("Prompter", isOn: $showPromptPreview)
+                .toggleStyle(.switch)
+
+            Toggle("Light", isOn: $preferences.lightEnabled)
+                .toggleStyle(.switch)
+        }
+    }
+
+    private var lightIntensityControl: some View {
+        Slider(value: $preferences.lightIntensity, in: 0.1...1.0)
+            .frame(minWidth: 120, idealWidth: 140, maxWidth: 180)
+    }
+
     private func recordButtonTapped() {
         cameraManager.isRecording ? stopRecording() : startRecording()
     }
@@ -214,6 +402,50 @@ struct ContentView: View {
         let minutes = totalSeconds / 60
         let seconds = totalSeconds % 60
         return String(format: "%02d:%02d", minutes, seconds)
+    }
+}
+
+private struct WindowLayout {
+    let windowSize: CGSize
+
+    var isCompactTopBar: Bool {
+        windowSize.width < 1360
+    }
+
+    var isNarrowTopControls: Bool {
+        windowSize.width < 1080
+    }
+
+    var isStackedMain: Bool {
+        windowSize.width < 1220 || windowSize.height < 760
+    }
+
+    var isCompactBottomBar: Bool {
+        windowSize.width < 1360 || windowSize.height < 820
+    }
+
+    var sidebarWidth: CGFloat {
+        min(max(windowSize.width * 0.30, 320), 400)
+    }
+
+    var stackedEditorHeight: CGFloat {
+        min(max(windowSize.height * 0.40, 330), 460)
+    }
+
+    var formatPickerWidth: CGFloat {
+        isCompactTopBar ? 210 : 230
+    }
+
+    var themePickerWidth: CGFloat {
+        isCompactTopBar ? 190 : 210
+    }
+
+    var compactFormatPickerWidth: CGFloat {
+        min(max(windowSize.width - 72, 220), 280)
+    }
+
+    var compactThemePickerWidth: CGFloat {
+        min(max(windowSize.width - 72, 220), 280)
     }
 }
 
