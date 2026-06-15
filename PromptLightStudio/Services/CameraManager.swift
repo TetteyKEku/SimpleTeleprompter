@@ -60,7 +60,7 @@ final class CameraManager: NSObject, ObservableObject {
         configureSessionIfNeeded()
     }
 
-    func startRecording() {
+    func startRecording(format: RecordingFormat) {
         guard isReady else {
             statusMessage = "Camera is not ready yet."
             prepareSession()
@@ -69,7 +69,7 @@ final class CameraManager: NSObject, ObservableObject {
 
         guard !movieOutput.isRecording else { return }
 
-        let fileName = "SimpleTeleprompter_Recording_\(Self.timestamp()).mov"
+        let fileName = "SimpleTeleprompter_\(format.fileNameComponent)_Recording_\(Self.timestamp()).mov"
         let outputURL = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
         try? FileManager.default.removeItem(at: outputURL)
 
@@ -78,6 +78,7 @@ final class CameraManager: NSObject, ObservableObject {
             if !self.session.isRunning {
                 self.session.startRunning()
             }
+            self.applyRecordingFormat(format)
             self.movieOutput.startRecording(to: outputURL, recordingDelegate: self)
         }
     }
@@ -199,6 +200,18 @@ final class CameraManager: NSObject, ObservableObject {
                 self.isSessionRunning = true
                 self.statusMessage = "Camera ready."
             }
+        }
+    }
+
+    private func applyRecordingFormat(_ format: RecordingFormat) {
+        guard let videoConnection = movieOutput.connection(with: .video) else { return }
+
+        if videoConnection.isVideoOrientationSupported {
+            videoConnection.videoOrientation = format.captureOrientation
+        }
+
+        if videoConnection.isVideoMirroringSupported {
+            videoConnection.isVideoMirrored = false
         }
     }
 

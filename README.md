@@ -8,9 +8,10 @@ Simple Teleprompter is a native macOS teleprompter app for recording camera vide
 - Large script editor with clear, sample, font size, alignment, and `.txt` export controls
 - Smooth preview-only teleprompter overlay with start, pause, reset, speed, font size, and mirror controls
 - AVFoundation camera preview and `.mov` recording with microphone audio
+- Horizontal 16:9 and vertical 9:16 recording modes
 - 3-second countdown, recording timer, and keyboard shortcuts
 - Soft screen light panel with adjustable intensity
-- Save panel after recording with filenames like `SimpleTeleprompter_Recording_YYYY-MM-DD_HH-MM.mov`
+- Save panel after recording with filenames like `SimpleTeleprompter_Horizontal_Recording_YYYY-MM-DD_HH-MM.mov`
 - Camera, microphone, no-device, empty-script, and save-failure handling
 - DMG build script for local distribution
 

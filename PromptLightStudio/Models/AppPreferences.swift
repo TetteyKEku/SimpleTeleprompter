@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 enum AppearanceMode: String, CaseIterable, Identifiable {
@@ -52,6 +53,55 @@ enum ScriptAlignment: String, CaseIterable, Identifiable {
     }
 }
 
+enum RecordingFormat: String, CaseIterable, Identifiable {
+    case horizontal
+    case vertical
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .horizontal: return "Horizontal"
+        case .vertical: return "Vertical"
+        }
+    }
+
+    var shortLabel: String {
+        switch self {
+        case .horizontal: return "16:9"
+        case .vertical: return "9:16"
+        }
+    }
+
+    var fileNameComponent: String {
+        switch self {
+        case .horizontal: return "Horizontal"
+        case .vertical: return "Vertical"
+        }
+    }
+
+    var symbolName: String {
+        switch self {
+        case .horizontal: return "rectangle"
+        case .vertical: return "rectangle.portrait"
+        }
+    }
+
+    var aspectRatio: CGFloat {
+        switch self {
+        case .horizontal: return 16.0 / 9.0
+        case .vertical: return 9.0 / 16.0
+        }
+    }
+
+    var captureOrientation: AVCaptureVideoOrientation {
+        switch self {
+        case .horizontal: return .landscapeRight
+        case .vertical: return .portrait
+        }
+    }
+}
+
 final class AppPreferences: ObservableObject {
     private enum Keys {
         static let scriptFontSize = "scriptFontSize"
@@ -62,6 +112,7 @@ final class AppPreferences: ObservableObject {
         static let lightIntensity = "lightIntensity"
         static let appearanceMode = "appearanceMode"
         static let alignment = "alignment"
+        static let recordingFormat = "recordingFormat"
     }
 
     @Published var scriptFontSize: Double {
@@ -96,6 +147,10 @@ final class AppPreferences: ObservableObject {
         didSet { defaults.set(alignment.rawValue, forKey: Keys.alignment) }
     }
 
+    @Published var recordingFormat: RecordingFormat {
+        didSet { defaults.set(recordingFormat.rawValue, forKey: Keys.recordingFormat) }
+    }
+
     private let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) {
@@ -112,5 +167,8 @@ final class AppPreferences: ObservableObject {
 
         let alignmentValue = defaults.string(forKey: Keys.alignment) ?? ScriptAlignment.center.rawValue
         alignment = ScriptAlignment(rawValue: alignmentValue) ?? .center
+
+        let recordingFormatValue = defaults.string(forKey: Keys.recordingFormat) ?? RecordingFormat.horizontal.rawValue
+        recordingFormat = RecordingFormat(rawValue: recordingFormatValue) ?? .horizontal
     }
 }

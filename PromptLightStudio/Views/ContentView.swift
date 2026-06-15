@@ -71,6 +71,16 @@ struct ContentView: View {
 
             Spacer()
 
+            Picker("Record Format", selection: $preferences.recordingFormat) {
+                ForEach(RecordingFormat.allCases) { format in
+                    Label(format.label, systemImage: format.symbolName).tag(format)
+                }
+            }
+            .pickerStyle(.segmented)
+            .frame(width: 260)
+            .disabled(cameraManager.isRecording)
+            .help("Choose horizontal 16:9 or vertical 9:16 recording.")
+
             Picker("Appearance", selection: $preferences.appearanceMode) {
                 ForEach(AppearanceMode.allCases) { mode in
                     Text(mode.label).tag(mode)
@@ -178,7 +188,7 @@ struct ContentView: View {
             showPromptPreview = true
             prompter.reset()
             prompter.start()
-            cameraManager.startRecording()
+            cameraManager.startRecording(format: preferences.recordingFormat)
         }
     }
 
@@ -205,41 +215,56 @@ private struct CameraStageView: View {
 
     var body: some View {
         ZStack {
-            Color.black
+            Color(nsColor: .underPageBackgroundColor)
 
-            CameraPreviewView(session: cameraManager.session)
+            ZStack {
+                Color.black
 
-            if preferences.lightEnabled {
-                LightPanelView(intensity: preferences.lightIntensity)
-            }
+                CameraPreviewView(session: cameraManager.session)
 
-            if showPromptPreview {
-                TeleprompterView(script: script, preferences: preferences)
-            }
-
-            if let countdown {
-                Text("\(countdown)")
-                    .font(.system(size: 112, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .shadow(color: .black.opacity(0.8), radius: 16, x: 0, y: 4)
-                    .transition(.scale.combined(with: .opacity))
-            }
-
-            if !cameraManager.isReady {
-                VStack(spacing: 16) {
-                    Image(systemName: "video.slash")
-                        .font(.system(size: 42, weight: .semibold))
-                    Text(cameraManager.statusMessage)
-                        .font(.headline)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: 420)
-                    Button("Retry Camera Setup") {
-                        cameraManager.prepareSession()
-                    }
+                if preferences.lightEnabled {
+                    LightPanelView(intensity: preferences.lightIntensity)
                 }
-                .foregroundStyle(.white)
-                .padding(28)
-                .background(.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+
+                if showPromptPreview {
+                    TeleprompterView(script: script, preferences: preferences)
+                }
+
+                if let countdown {
+                    Text("\(countdown)")
+                        .font(.system(size: 112, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .shadow(color: .black.opacity(0.8), radius: 16, x: 0, y: 4)
+                        .transition(.scale.combined(with: .opacity))
+                }
+
+                if !cameraManager.isReady {
+                    VStack(spacing: 16) {
+                        Image(systemName: "video.slash")
+                            .font(.system(size: 42, weight: .semibold))
+                        Text(cameraManager.statusMessage)
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: 420)
+                        Button("Retry Camera Setup") {
+                            cameraManager.prepareSession()
+                        }
+                    }
+                    .foregroundStyle(.white)
+                    .padding(28)
+                    .background(.black.opacity(0.62), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                }
+            }
+            .aspectRatio(preferences.recordingFormat.aspectRatio, contentMode: .fit)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .overlay(alignment: .topTrailing) {
+                Label(preferences.recordingFormat.shortLabel, systemImage: preferences.recordingFormat.symbolName)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.black.opacity(0.50), in: Capsule())
+                    .padding(12)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
