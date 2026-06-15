@@ -25,6 +25,11 @@ final class TeleprompterController: ObservableObject {
         lastTick = Date()
     }
 
+    func adjust(by delta: CGFloat) {
+        scrollOffset += delta
+        lastTick = Date()
+    }
+
     func tick(speed: Double) {
         let now = Date()
         defer { lastTick = now }

@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct TeleprompterView: View {
@@ -37,6 +38,11 @@ struct TeleprompterView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .scaleEffect(x: preferences.mirrorMode ? -1 : 1, y: 1)
             }
+            .overlay {
+                ManualPrompterInputView { delta in
+                    controller.adjust(by: delta)
+                }
+            }
             .clipped()
             .onReceive(ticker) { _ in
                 controller.tick(speed: preferences.scrollSpeed)
@@ -51,5 +57,57 @@ struct TeleprompterView: View {
     private var displayText: String {
         let trimmed = script.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? "Your script will appear here." : script
+    }
+}
+
+private struct ManualPrompterInputView: NSViewRepresentable {
+    let onAdjust: (CGFloat) -> Void
+
+    func makeNSView(context: Context) -> ManualPrompterInputNSView {
+        ManualPrompterInputNSView(onAdjust: onAdjust)
+    }
+
+    func updateNSView(_ nsView: ManualPrompterInputNSView, context: Context) {
+        nsView.onAdjust = onAdjust
+    }
+}
+
+private final class ManualPrompterInputNSView: NSView {
+    var onAdjust: (CGFloat) -> Void
+
+    private var lastDragY: CGFloat?
+
+    init(onAdjust: @escaping (CGFloat) -> Void) {
+        self.onAdjust = onAdjust
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) {
+        nil
+    }
+
+    override var acceptsFirstResponder: Bool {
+        true
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        let multiplier: CGFloat = event.hasPreciseScrollingDeltas ? 1.4 : 8
+        onAdjust(event.scrollingDeltaY * multiplier)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        lastDragY = event.locationInWindow.y
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        let currentY = event.locationInWindow.y
+        if let lastDragY {
+            onAdjust(currentY - lastDragY)
+        }
+        lastDragY = currentY
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        lastDragY = nil
     }
 }
