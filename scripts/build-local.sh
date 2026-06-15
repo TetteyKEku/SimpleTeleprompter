@@ -30,6 +30,7 @@ SOURCES=(
 rm -rf "$APP_BUNDLE"
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR" "$MODULE_CACHE_DIR"
 cp "$ROOT_DIR/Support/Info.plist" "$CONTENTS_DIR/Info.plist"
+cp "$ROOT_DIR/Support/SimpleTeleprompter.icns" "$RESOURCES_DIR/SimpleTeleprompter.icns"
 
 CLANG_MODULE_CACHE_PATH="$MODULE_CACHE_DIR" \
 SDKROOT="$SDK_PATH" \

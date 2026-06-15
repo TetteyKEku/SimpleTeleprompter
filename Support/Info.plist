@@ -10,6 +10,8 @@
 	<string>SimpleTeleprompter</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.simpleteleprompter.app</string>
+	<key>CFBundleIconFile</key>
+	<string>SimpleTeleprompter.icns</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>

@@ -21,3 +21,7 @@ xcuserdata/
 *.cer
 *.developerprofile
 .env
+
+# Generated icon intermediates
+Support/Generated/
+Support/IconBuild.iconset/
